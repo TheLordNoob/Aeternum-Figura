@@ -12,9 +12,9 @@
 local afk = require("aeternum_afk_indicator")
 
 -- ===> Optional: Konfiguration anpassen (Einfach auskommentieren und anpassen, niemals das API Script anpassen!)    <=== WICHTIG!
-afk.config.afkTimeout = 3               -- z.B. 5 Minuten statt 10
+afk.config.afkTimeout = 600               -- z.B. 5 Minuten statt 10
 afk.config.afkSuffix  = " [AFK]"          -- Text hinter dem Namen
-afk.config.afkColor   = "#ad4bcb"       -- Farbe
+afk.config.afkColor   = "#4bcbaf"       -- Farbe
 
 -- =====================================================================
 -- 2. TYPING INDICATOR
@@ -49,9 +49,12 @@ local mainPage = action_wheel:newPage()
 action_wheel:setPage(mainPage)
 
 -- ===> AFK Button <===
+function pings.setAFK()
+    if not player:isLoaded() then return end
+    afk.setAfk(true)
+end
+
 mainPage:newAction()
  :title("AFK aktivieren")
  :item("minecraft:clock")
- :onLeftClick(function()
-     afk.setAfk(true)
- end)
+ :onLeftClick(pings.setAFK)

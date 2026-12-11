@@ -53,6 +53,7 @@ function AFK.reset()
     end
 end
 
+
 -- =====================================================================
 -- INTERNE FUNKTIONEN
 -- =====================================================================
@@ -60,6 +61,14 @@ end
 function AFK._updateActivity()
     lastActivityTime = world.getTime() / 20
     AFK.reset()
+end
+
+function pings._setAfkUpdater(state)
+    if state then
+        lastActivityTime = (world.getTime() / 20) - AFK.config.afkTimeout - 10
+    else
+        AFK._updateActivity()
+    end
 end
 
 -- =====================================================================
@@ -94,6 +103,11 @@ function AFK.tick()
         })
 
         nameplate.ENTITY:setText(jsonText)
+    end
+
+    if isAfk and world.getTime() % 400 == 0 then  -- every x 20sec
+        local state = isAfk
+        pings._setAfkUpdater(state)
     end
 end
 
