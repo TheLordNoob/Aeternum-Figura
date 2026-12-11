@@ -12,9 +12,9 @@
 local afk = require("aeternum_afk_indicator")
 
 -- ===> Optional: Konfiguration anpassen (Einfach auskommentieren und anpassen, niemals das API Script anpassen!)    <=== WICHTIG!
--- afk.config.afkTimeout = 300               -- z.B. 5 Minuten statt 10
--- afk.config.afkSuffix  = " [AFK]"          -- Text hinter dem Namen
--- afk.config.afkColor   = "#4bcbaf"       -- Farbe
+afk.config.afkTimeout = 3               -- z.B. 5 Minuten statt 10
+afk.config.afkSuffix  = " [AFK]"          -- Text hinter dem Namen
+afk.config.afkColor   = "#ad4bcb"       -- Farbe
 
 -- =====================================================================
 -- 2. TYPING INDICATOR
@@ -24,13 +24,12 @@ local afk = require("aeternum_afk_indicator")
 local typing = require("aeternum_show_typing")
 
 -- ===> Optional: Config (Einfach auskommentieren und anpassen, niemals das API Script anpassen!)    <=== WICHTIG!
--- typing.config.useAlternativeName = true             -- true = alternativeName verwenden, false = echter Minecraft Name
--- typing.config.nameColor          = "§f"             -- Farbe des Namens (Minecraft Color Codes https://minecraft.tools/en/color-code.php)
--- typing.config.alternativeName    = "Wache Hagen"    -- Alternative Name (nur relevant, wenn useAlternativeName = true)
--- typing.config.nameplateReplace   = true             -- true = Ersetzt den Namen beim Tippen, false = Fügt den Tippen Text nur hinzu
--- typing.config.typingColor        = "§6"             -- Farbe des "tippt ..." Textes (Minecraft Color Codes https://minecraft.tools/en/color-code.php)
--- typing.config.nameplateString    = "köpft ..."      -- Text, der in der Nameplate angezeigt wird, wenn getippt wird
-
+typing.config.useAlternativeName = true             -- true = alternativeName verwenden, false = echter Minecraft Name
+typing.config.nameColor          = "§f"             -- Farbe des Namens (Minecraft Color Codes https://minecraft.tools/en/color-code.php)
+typing.config.alternativeName    = "Wache Hagen"    -- Alternative Name (nur relevant, wenn useAlternativeName = true)
+typing.config.nameplateReplace   = true             -- true = Ersetzt den Namen beim Tippen, false = Fügt den Tippen Text nur hinzu
+typing.config.typingColor        = "§6"             -- Farbe des "tippt ..." Textes (Minecraft Color Codes https://minecraft.tools/en/color-code.php)
+typing.config.nameplateString    = "köpft ..."      -- Text, der in der Nameplate angezeigt wird, wenn getippt wird
 
 -- =====================================================================
 -- 3. tick Event (essentiell für die Aktualisierung der Module)
@@ -46,13 +45,13 @@ end
 -- =====================================================================
 
 -- ===> Action Wheel Setup <===
--- local mainPage = action_wheel:newPage()
--- action_wheel:setPage(mainPage)
+local mainPage = action_wheel:newPage()
+action_wheel:setPage(mainPage)
 
 -- ===> AFK Button <===
--- mainPage:newAction()
---     :title("AFK aktivieren")
---     :item("minecraft:clock")
---     :onLeftClick(function()
---         afk.setAfk(true)
---     end)
+mainPage:newAction()
+ :title("AFK aktivieren")
+ :item("minecraft:clock")
+ :onLeftClick(function()
+     afk.setAfk(true)
+ end)

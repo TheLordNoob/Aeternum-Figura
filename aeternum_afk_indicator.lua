@@ -34,25 +34,6 @@ local lastPitch = 0
 -- ÖFFENTLICHE API
 -- =====================================================================
 
-function AFK.enable()
-    enabled = true
-end
-
-function AFK.disable()
-    enabled = false
-    AFK.reset()
-end
-
-function AFK.setTimeout(seconds)
-    AFK.config.afkTimeout = math.max(10, seconds or 600)
-end
-
-function AFK.setColor(hex)
-    if type(hex) ~= "string" then return end
-    if not hex:match("^#") then hex = "#" .. hex end
-    AFK.config.afkColor = hex
-end
-
 function AFK.setAfk(state)
     if state then
         lastActivityTime = (world.getTime() / 20) - AFK.config.afkTimeout - 10
