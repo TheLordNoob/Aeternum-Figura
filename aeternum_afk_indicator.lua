@@ -1,6 +1,7 @@
 -- ┌─────────────────────────────────────────────────────────────────┐
 -- │  AETERNUM AFK INDICATOR                                         │
 -- │  by LordNoob / Aeternum_Chris                                   │
+-- │  by Waldmaus                                                    │
 -- └─────────────────────────────────────────────────────────────────┘
 
 local AFK = {}
@@ -106,6 +107,7 @@ function AFK.tick()
     end
 
     if isAfk and world.getTime() % 400 == 0 then  -- every x 20sec
+        -- print("Ping Updater Refresh Trigger")
         local state = isAfk
         pings._setAfkUpdater(state)
     end
