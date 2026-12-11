@@ -2,6 +2,7 @@
 -- │  MINIMALES BEISPIEL: Integration von Aeternum Scripts           │
 -- │  Für dein script.lua, einfach kopieren und nutzen               │
 -- │  by LordNoob / Aeternum_Chris                                   │
+-- │  by Waldmaus                                                    │
 -- └─────────────────────────────────────────────────────────────────┘
 
 -- =====================================================================
@@ -12,7 +13,7 @@
 local afk = require("aeternum_afk_indicator")
 
 -- ===> Optional: Konfiguration anpassen (Einfach auskommentieren und anpassen, niemals das API Script anpassen!)    <=== WICHTIG!
--- afk.config.afkTimeout = 300               -- z.B. 5 Minuten statt 10
+-- afk.config.afkTimeout = 600               -- z.B. 5 Minuten statt 10
 -- afk.config.afkSuffix  = " [AFK]"          -- Text hinter dem Namen
 -- afk.config.afkColor   = "#4bcbaf"       -- Farbe
 
@@ -31,7 +32,6 @@ local typing = require("aeternum_show_typing")
 -- typing.config.typingColor        = "§6"             -- Farbe des "tippt ..." Textes (Minecraft Color Codes https://minecraft.tools/en/color-code.php)
 -- typing.config.nameplateString    = "köpft ..."      -- Text, der in der Nameplate angezeigt wird, wenn getippt wird
 
-
 -- =====================================================================
 -- 3. tick Event (essentiell für die Aktualisierung der Module)
 -- =====================================================================
@@ -43,6 +43,8 @@ end
 
 -- =====================================================================
 -- 4. Action Wheel Setup (optional)
+-- INFO:
+-- in bestehenden Scripten könneen die Namen eurer Action Wheel Pages abweichen, daher bitte anpassen!
 -- =====================================================================
 
 -- ===> Action Wheel Setup <===
@@ -50,9 +52,12 @@ end
 -- action_wheel:setPage(mainPage)
 
 -- ===> AFK Button <===
+-- function pings.setAFK()
+--     if not player:isLoaded() then return end
+--     afk.setAfk(true)
+-- end
+
 -- mainPage:newAction()
---     :title("AFK aktivieren")
---     :item("minecraft:clock")
---     :onLeftClick(function()
---         afk.setAfk(true)
---     end)
+--  :title("AFK aktivieren")
+--  :item("minecraft:clock")
+--  :onLeftClick(pings.setAFK)
